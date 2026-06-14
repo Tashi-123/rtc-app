@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RTC App - Room</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="room-container">
+    <div class="room-header">
+      <h2>RTC Room</h2>
+      <span id="room-id-display"></span>
+      <button onclick="leaveRoom()">Leave</button>
+    </div>
+    <div class="main-area">
+      <div class="video-section">
+        <div id="video-grid">
+          <div class="video-wrapper">
+            <video id="local-video" muted autoplay playsinline></video>
+            <span>You</span>
+          </div>
+        </div>
+        <div class="video-controls">
+          <button onclick="toggleMute()" id="mute-btn">Mute</button>
+          <button onclick="toggleVideo()" id="video-btn">Stop Video</button>
+          <button onclick="shareScreen()">Share Screen</button>
+        </div>
+      </div>
+      <div class="right-panel">
+        <div class="chat-section">
+          <h3>Chat</h3>
+          <div id="chat-box"></div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type a message..."
+              onkeydown="if(event.key==='Enter') sendChat()" />
+            <button onclick="sendChat()">Send</button>
+          </div>
+          <div class="file-share">
+            <input type="file" id="file-input" onchange="uploadFile(this.files[0])" />
+          </div>
+        </div>
+        <div class="whiteboard-section">
+          <h3>Whiteboard</h3>
+          <div class="wb-controls">
+            <input type="color" id="wb-color" value="#000000" />
+            <input type="range" id="wb-size" min="1" max="20" value="3" />
+            <button onclick="clearBoard()">Clear</button>
+          </div>
+          <canvas id="whiteboard" width="400" height="250"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/socket.js"></script>
+  <script src="js/webrtc.js"></script>
+  <script src="js/whiteboard.js"></script>
+  <script src="js/fileShare.js"></script>
+</body>
+</html>
